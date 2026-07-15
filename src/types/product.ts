@@ -1,4 +1,8 @@
-export interface RawProduct {
+/**
+ * Formato cru de um produto — segue o `data.json` (campos em pt-BR).
+ * `preco` pode vir como número ou string BR ("1.299,90"); `custo` pode ser null.
+ */
+export interface Product {
   id: string;
   nome: string;
   preco: number | string;
@@ -8,20 +12,26 @@ export interface RawProduct {
 
 export type ProductStatus = "profit" | "loss" | "incomplete";
 
-export interface CatalogRow {
+/**
+ * Produto com os indicadores já calculados, pronto para exibição.
+ * Valores em `null` significam "não aplicável" (ex.: custo ausente, preço 0).
+ * `margin` é percentual (já multiplicado por 100).
+ */
+export interface ProductRow {
   id: string;
   nome: string;
-  preco: number | null;
+  preco: number;
   custo: number | null;
   demanda: number;
-  margem: number | null;
-  receita: number | null;
-  lucro: number | null;
+  revenue: number | null;
+  profit: number | null;
+  margin: number | null;
   status: ProductStatus;
 }
 
-export interface CatalogSummary {
-  receitaTotal: number;
-  lucroTotal: number;
-  margemConsolidada: number;
+/** Totais consolidados do catálogo. `consolidatedMargin` é percentual (×100). */
+export interface CatalogTotals {
+  totalRevenue: number;
+  totalProfit: number;
+  consolidatedMargin: number;
 }

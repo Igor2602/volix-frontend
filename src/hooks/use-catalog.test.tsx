@@ -12,12 +12,12 @@ function wrapper({ children }: { children: ReactNode }) {
 }
 
 describe("useCatalog", () => {
-  it("retorna rows, summary e topProfit do catálogo real", async () => {
+  it("retorna rows, totals e topProfit do catálogo real", async () => {
     const { result } = renderHook(() => useCatalog(), { wrapper });
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
 
     expect(result.current.data?.rows).toHaveLength(20);
     expect(result.current.data?.topProfit.length).toBeLessThanOrEqual(10);
-    expect(result.current.data?.summary.receitaTotal).toBeGreaterThan(0);
+    expect(result.current.data?.totals.totalRevenue).toBeGreaterThan(0);
   });
 });
