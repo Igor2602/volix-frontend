@@ -39,9 +39,6 @@ cada produto.
   sem CSS global espalhado.
 - **Vitest**: mesmo runner do ecossistema Vite, rápido, compatível com
   Testing Library e com `jsdom`.
-- **Tabela sem biblioteca de tabela**: a tabela é HTML puro estilizado (sem
-  data-grid), como pede o desafio — busca, ordenação e paginação são
-  implementadas à mão no hook `useCatalogTable`.
 
 ## Prioridades e decisões de desenvolvimento
 
