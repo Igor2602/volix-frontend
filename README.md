@@ -9,6 +9,13 @@ cada produto.
 - **Tabela:** um produto por linha (nome, preço, custo, margem, receita, lucro),
   com busca por nome, ordenação por margem e paginação (5/10/20).
 
+## Links
+
+- **Demo (Vercel):** https://volix-frontend-eight.vercel.app/
+- **`main`** — resultado final desenvolvido.
+- **`time-limit-snapshot`** — estado no momento em que foi pedido para parar o
+  teste (referência de "antes/depois").
+
 ## Tecnologias
 
 | Tecnologia | Uso |
@@ -35,6 +42,25 @@ cada produto.
 - **Tabela sem biblioteca de tabela**: a tabela é HTML puro estilizado (sem
   data-grid), como pede o desafio — busca, ordenação e paginação são
   implementadas à mão no hook `useCatalogTable`.
+
+## Prioridades e decisões de desenvolvimento
+
+A prioridade número um foi a **correção das regras de negócio sobre dados
+sujos**: o `data.json` mistura preços como número e como string BR, custos
+`null` e um produto com preço `0`, então a primeira decisão foi concentrar toda
+a regra em funções puras e testadas (`src/lib/calculations.ts`), garantindo que
+nenhum `NaN` ou divisão por zero chegue à interface e que a margem consolidada
+use `lucro total ÷ receita total` (não a média das margens). Em seguida vieram
+**tipagem forte** (TypeScript `strict`, valores ausentes sempre `null` explícito,
+zero `any`) e **separação de responsabilidades** em camadas — cálculo puro →
+serviço que monta o catálogo → hooks (React Query + estado de UI) →
+apresentação — para que os componentes ficassem finos, reutilizáveis e fáceis de
+testar. Só depois disso investi na **experiência visual e responsividade**
+(design coeso, cards que não estouram via container queries, tabela com busca,
+ordenação, paginação e acessibilidade), validando os breakpoints com Playwright.
+As decisões de produto sobre os dados sujos (custo `null` fora dos consolidados,
+preço `0` como prejuízo com margem `—`) estão detalhadas abaixo; a régua foi
+sempre **priorizar correção e clareza antes de sofisticação**.
 
 ## Como executar
 
