@@ -1,0 +1,11 @@
+import { chromium } from "playwright";
+const b = await chromium.launch();
+const p = await b.newPage({ viewport: { width: 1100, height: 900 }, deviceScaleFactor: 2 });
+await p.goto("http://localhost:3000/", { waitUntil: "networkidle" });
+await p.getByText("Catálogo completo").waitFor({ timeout: 10000 });
+await p.getByRole("button", { name: "5" }).click();
+await p.waitForTimeout(300);
+const table = p.locator("table").locator("xpath=ancestor::div[contains(@class,'rounded-2xl')][1]");
+await table.screenshot({ path: "/Users/igorgorillas/Downloads/volix-pagination.png" });
+await b.close();
+console.log("ok");
